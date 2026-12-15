@@ -1,0 +1,15 @@
+.env
+license.key
+data/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+*.zip
+vendor/ed25519_private.pem
+vendor/*.key
+_archive_license_system/
+*.pem

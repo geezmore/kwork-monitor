@@ -1,0 +1,31 @@
+[Unit]
+Description=Kwork new projects monitor -> Telegram
+Documentation=https://kwork.ru/projects
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+WorkingDirectory=__APP_DIR__
+ExecStart=__APP_DIR__/.venv/bin/python __APP_DIR__/main.py
+Environment=PYTHONUTF8=1
+Environment=PYTHONIOENCODING=utf-8
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=__APP_DIR__
+Restart=always
+RestartSec=10
+# Штатная остановка по SIGTERM (скрипт ловит сигнал и сохраняет состояние)
+TimeoutStopSec=30
+KillMode=mixed
+
+# --- hardening (совместимо с записью только в data/ и logs/) ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=__APP_DIR__/data __APP_DIR__/logs
+ProtectHome=true
+# Если понадобится доступ к сети только стандартным образом — ничего дополнительно не нужно.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=Kwork Monitor web settings UI
+After=network-online.target
+Wants=network-online.target kwork-monitor.service
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+WorkingDirectory=__APP_DIR__
+ExecStart=__APP_DIR__/.venv/bin/python __APP_DIR__/web.py
+Environment=PYTHONUTF8=1
+Environment=PYTHONIOENCODING=utf-8
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=__APP_DIR__
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+KillMode=mixed
+
+# --- hardening ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

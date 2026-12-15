@@ -1,0 +1,27 @@
+# Kwork Monitor — продаваемая self-hosted установка.
+#   docker compose up -d --build
+#   # затем открыть http://<IP-сервера>:8080/ и заполнить настройки в веб-интерфейсе
+# Каталог проекта монтируется в /app: .env, data/ и logs/ лежат у покупателя,
+# секреты не зашиты в образ. Подробнее — INSTALL_RU.md.
+services:
+  monitor:
+    build: .
+    image: kwork-monitor:latest
+    container_name: kwork-monitor
+    command: ["python", "main.py"]
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+  web:
+    build: .
+    image: kwork-monitor:latest
+    container_name: kwork-web
+    command: ["python", "web.py"]
+    volumes:
+      - ./:/app
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      - monitor
+    restart: unless-stopped

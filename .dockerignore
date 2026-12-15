@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+license.key
+data/
+logs/
+__pycache__/
+*.pyc
+.venv/
+vendor/ed25519_private.pem
+dist/
+*.zip
